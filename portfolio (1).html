@@ -1,0 +1,997 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ahmed Saad Zidan — خبير SEO & GEO</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&family=Almarai:wght@300;400;700;800&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --gold: #D4A853;
+  --gold-light: #E8C97A;
+  --gold-dark: #B8922E;
+  --bg-primary: #0A0A0F;
+  --bg-secondary: #111118;
+  --bg-card: #16161F;
+  --bg-card-hover: #1C1C28;
+  --text-primary: #F0EDE6;
+  --text-secondary: #9B978E;
+  --text-muted: #6B6860;
+  --accent-green: #4ADE80;
+  --accent-blue: #60A5FA;
+  --border: rgba(212, 168, 83, 0.12);
+  --border-hover: rgba(212, 168, 83, 0.3);
+  --gradient-gold: linear-gradient(135deg, #D4A853 0%, #E8C97A 50%, #D4A853 100%);
+  --gradient-dark: linear-gradient(180deg, #0A0A0F 0%, #111118 100%);
+  --shadow-gold: 0 0 60px rgba(212, 168, 83, 0.08);
+  --font-display: 'Amiri', serif;
+  --font-heading: 'Almarai', sans-serif;
+  --font-body: 'Tajawal', sans-serif;
+}
+
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  overflow-x: hidden;
+  line-height: 1.8;
+}
+
+/* === NOISE TEXTURE OVERLAY === */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* === SCROLLBAR === */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg-primary); }
+::-webkit-scrollbar-thumb { background: var(--gold-dark); border-radius: 3px; }
+
+/* === SELECTION === */
+::selection { background: rgba(212, 168, 83, 0.3); color: var(--text-primary); }
+
+/* === NAVIGATION === */
+nav {
+  position: fixed;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: 1000;
+  padding: 1.2rem 3rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(10, 10, 15, 0.85);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  transition: all 0.4s ease;
+}
+
+.nav-logo {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  color: var(--gold);
+  text-decoration: none;
+  letter-spacing: 0.02em;
+}
+
+.nav-links {
+  display: flex;
+  gap: 2.5rem;
+  list-style: none;
+}
+
+.nav-links a {
+  color: var(--text-secondary);
+  text-decoration: none;
+  font-family: var(--font-heading);
+  font-size: 0.9rem;
+  font-weight: 400;
+  transition: color 0.3s ease;
+  position: relative;
+}
+
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  right: 0;
+  width: 0;
+  height: 1px;
+  background: var(--gold);
+  transition: width 0.3s ease;
+}
+
+.nav-links a:hover { color: var(--gold); }
+.nav-links a:hover::after { width: 100%; }
+
+/* === HERO SECTION === */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  padding: 2rem;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -30%;
+  width: 800px;
+  height: 800px;
+  background: radial-gradient(circle, rgba(212, 168, 83, 0.06) 0%, transparent 70%);
+  animation: floatOrb 20s ease-in-out infinite;
+}
+
+.hero::after {
+  content: '';
+  position: absolute;
+  bottom: -30%;
+  left: -20%;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(212, 168, 83, 0.04) 0%, transparent 70%);
+  animation: floatOrb 25s ease-in-out infinite reverse;
+}
+
+@keyframes floatOrb {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(50px, -80px) scale(1.1); }
+  66% { transform: translate(-30px, 40px) scale(0.95); }
+}
+
+.hero-content {
+  text-align: center;
+  position: relative;
+  z-index: 2;
+  max-width: 900px;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: rgba(212, 168, 83, 0.08);
+  border: 1px solid var(--border);
+  border-radius: 100px;
+  padding: 0.5rem 1.5rem;
+  font-family: var(--font-heading);
+  font-size: 0.85rem;
+  color: var(--gold);
+  margin-bottom: 2rem;
+  animation: fadeUp 0.8s ease-out 0.2s both;
+}
+
+.hero-badge .dot {
+  width: 6px;
+  height: 6px;
+  background: var(--accent-green);
+  border-radius: 50%;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(1.3); }
+}
+
+.hero-name {
+  font-family: var(--font-display);
+  font-size: clamp(2.8rem, 7vw, 5.5rem);
+  font-weight: 700;
+  line-height: 1.15;
+  margin-bottom: 0.3rem;
+  background: var(--gradient-gold);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: fadeUp 0.8s ease-out 0.4s both;
+}
+
+.hero-title {
+  font-family: var(--font-heading);
+  font-size: clamp(1.1rem, 2.5vw, 1.6rem);
+  font-weight: 300;
+  color: var(--text-secondary);
+  margin-bottom: 2rem;
+  animation: fadeUp 0.8s ease-out 0.6s both;
+}
+
+.hero-desc {
+  font-family: var(--font-body);
+  font-size: 1.1rem;
+  color: var(--text-muted);
+  max-width: 600px;
+  margin: 0 auto 3rem;
+  line-height: 2;
+  animation: fadeUp 0.8s ease-out 0.8s both;
+}
+
+.hero-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  background: var(--gradient-gold);
+  color: var(--bg-primary);
+  padding: 1rem 2.5rem;
+  border-radius: 4px;
+  font-family: var(--font-heading);
+  font-size: 1rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: all 0.4s ease;
+  animation: fadeUp 0.8s ease-out 1s both;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-cta::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(255,255,255,0.15);
+  transform: translateX(110%);
+  transition: transform 0.5s ease;
+}
+
+.hero-cta:hover::before { transform: translateX(-110%); }
+.hero-cta:hover { box-shadow: 0 8px 30px rgba(212, 168, 83, 0.3); transform: translateY(-2px); }
+
+.hero-cta svg { width: 18px; height: 18px; transition: transform 0.3s ease; }
+.hero-cta:hover svg { transform: translateX(-4px); }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* === STATS BAR === */
+.stats-bar {
+  display: flex;
+  justify-content: center;
+  gap: 4rem;
+  padding: 3rem 2rem;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-secondary);
+}
+
+.stat {
+  text-align: center;
+  animation: fadeUp 0.8s ease-out both;
+}
+
+.stat:nth-child(1) { animation-delay: 0.2s; }
+.stat:nth-child(2) { animation-delay: 0.4s; }
+.stat:nth-child(3) { animation-delay: 0.6s; }
+.stat:nth-child(4) { animation-delay: 0.8s; }
+
+.stat-number {
+  font-family: var(--font-display);
+  font-size: 2.8rem;
+  font-weight: 700;
+  color: var(--gold);
+  line-height: 1;
+  margin-bottom: 0.3rem;
+}
+
+.stat-label {
+  font-family: var(--font-heading);
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
+/* === SECTIONS COMMON === */
+section {
+  padding: 7rem 3rem;
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 4rem;
+}
+
+.section-tag {
+  font-family: var(--font-heading);
+  font-size: 0.8rem;
+  color: var(--gold);
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  margin-bottom: 1rem;
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 1rem;
+}
+
+.section-subtitle {
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+  color: var(--text-muted);
+  max-width: 550px;
+  margin: 0 auto;
+  line-height: 1.9;
+}
+
+/* === SERVICES === */
+#services { background: var(--bg-primary); }
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.5rem;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.service-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 2.5rem 2rem;
+  transition: all 0.4s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.service-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 2px;
+  background: var(--gradient-gold);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.4s ease;
+}
+
+.service-card:hover {
+  border-color: var(--border-hover);
+  background: var(--bg-card-hover);
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-gold);
+}
+
+.service-card:hover::before { transform: scaleX(1); }
+
+.service-icon {
+  width: 48px;
+  height: 48px;
+  background: rgba(212, 168, 83, 0.08);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.5rem;
+  font-size: 1.3rem;
+}
+
+.service-card h3 {
+  font-family: var(--font-heading);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 0.8rem;
+}
+
+.service-card p {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+  line-height: 1.9;
+}
+
+/* === PROJECTS === */
+#projects { background: var(--bg-secondary); }
+
+.projects-grid {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.project-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 2.5rem 3rem;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 2rem;
+  align-items: center;
+  transition: all 0.4s ease;
+  position: relative;
+}
+
+.project-card:hover {
+  border-color: var(--border-hover);
+  transform: translateX(6px);
+  box-shadow: var(--shadow-gold);
+}
+
+.project-num {
+  position: absolute;
+  top: -1rem;
+  right: 2rem;
+  font-family: var(--font-display);
+  font-size: 4rem;
+  font-weight: 700;
+  color: rgba(212, 168, 83, 0.06);
+  line-height: 1;
+}
+
+.project-info h3 {
+  font-family: var(--font-heading);
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 0.5rem;
+}
+
+.project-type {
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  color: var(--gold);
+  margin-bottom: 1rem;
+  font-weight: 500;
+}
+
+.project-info p {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+  line-height: 1.9;
+  margin-bottom: 1.2rem;
+}
+
+.project-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.project-tag {
+  background: rgba(212, 168, 83, 0.06);
+  border: 1px solid var(--border);
+  border-radius: 100px;
+  padding: 0.3rem 0.9rem;
+  font-family: var(--font-heading);
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.project-metric {
+  text-align: center;
+  min-width: 140px;
+}
+
+.project-metric .metric-value {
+  font-family: var(--font-display);
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--gold);
+  line-height: 1;
+  margin-bottom: 0.3rem;
+}
+
+.project-metric .metric-label {
+  font-family: var(--font-heading);
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+/* === PROCESS === */
+#process { background: var(--bg-primary); }
+
+.process-timeline {
+  max-width: 800px;
+  margin: 0 auto;
+  position: relative;
+}
+
+.process-timeline::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 30px;
+  bottom: 0;
+  width: 1px;
+  background: linear-gradient(to bottom, transparent, var(--gold-dark), transparent);
+}
+
+.process-step {
+  display: flex;
+  gap: 2.5rem;
+  margin-bottom: 3rem;
+  align-items: flex-start;
+  position: relative;
+}
+
+.step-marker {
+  width: 60px;
+  height: 60px;
+  min-width: 60px;
+  background: var(--bg-card);
+  border: 2px solid var(--gold-dark);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--gold);
+  position: relative;
+  z-index: 2;
+  transition: all 0.3s ease;
+}
+
+.process-step:hover .step-marker {
+  background: rgba(212, 168, 83, 0.1);
+  box-shadow: 0 0 20px rgba(212, 168, 83, 0.15);
+}
+
+.step-content h3 {
+  font-family: var(--font-heading);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 0.5rem;
+}
+
+.step-content p {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+  line-height: 1.9;
+}
+
+/* === CTA SECTION === */
+.cta-section {
+  background: var(--bg-secondary);
+  text-align: center;
+  padding: 7rem 3rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.cta-section::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(212, 168, 83, 0.05) 0%, transparent 70%);
+}
+
+.cta-section h2 {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 1rem;
+  position: relative;
+}
+
+.cta-section p {
+  font-family: var(--font-body);
+  color: var(--text-muted);
+  font-size: 1.1rem;
+  margin-bottom: 2.5rem;
+  position: relative;
+}
+
+.cta-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  background: transparent;
+  color: var(--gold);
+  padding: 1rem 2.5rem;
+  border: 2px solid var(--gold);
+  border-radius: 4px;
+  font-family: var(--font-heading);
+  font-size: 1rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: all 0.4s ease;
+  position: relative;
+}
+
+.cta-btn:hover {
+  background: var(--gold);
+  color: var(--bg-primary);
+  box-shadow: 0 8px 30px rgba(212, 168, 83, 0.25);
+}
+
+/* === FOOTER === */
+footer {
+  padding: 2.5rem 3rem;
+  text-align: center;
+  border-top: 1px solid var(--border);
+  background: var(--bg-primary);
+}
+
+footer p {
+  font-family: var(--font-heading);
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+footer span { color: var(--gold); }
+
+/* === RESPONSIVE === */
+@media (max-width: 768px) {
+  nav { padding: 1rem 1.5rem; }
+  .nav-links { gap: 1.5rem; }
+  .nav-links a { font-size: 0.8rem; }
+  section { padding: 4rem 1.5rem; }
+  .stats-bar { flex-wrap: wrap; gap: 2rem; padding: 2rem 1rem; }
+  .stat-number { font-size: 2rem; }
+  .project-card { grid-template-columns: 1fr; padding: 2rem 1.5rem; }
+  .project-metric { text-align: right; }
+  .process-step { gap: 1.5rem; }
+  .step-marker { width: 45px; height: 45px; min-width: 45px; font-size: 1rem; }
+  .process-timeline::before { right: 22px; }
+}
+
+@media (max-width: 480px) {
+  .nav-links { display: none; }
+  .hero-name { font-size: 2.5rem; }
+  .services-grid { grid-template-columns: 1fr; }
+}
+
+/* === SCROLL ANIMATIONS === */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+</style>
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav>
+  <a href="#" class="nav-logo">أحمد سعد زيدان</a>
+  <ul class="nav-links">
+    <li><a href="#services">الخدمات</a></li>
+    <li><a href="#projects">المشاريع</a></li>
+    <li><a href="#process">طريقة العمل</a></li>
+    <li><a href="#contact">تواصل معي</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-badge">
+      <span class="dot"></span>
+      متاح لمشاريع جديدة
+    </div>
+    <h1 class="hero-name">أحمد سعد زيدان</h1>
+    <p class="hero-title">خبير SEO & GEO للأسواق العربية</p>
+    <p class="hero-desc">
+      أساعد العلامات التجارية العربية على التصدّر في نتائج البحث التقليدية ومحركات الذكاء الاصطناعي من خلال استراتيجيات SEO و GEO متقدمة
+    </p>
+    <a href="https://wa.me/201061303818?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%AE%D8%AF%D9%85%D8%A7%D8%AA%20SEO" target="_blank" class="hero-cta">
+      ابدأ مشروعك
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
+    </a>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stat">
+    <div class="stat-number">+٥</div>
+    <div class="stat-label">سنوات خبرة</div>
+  </div>
+  <div class="stat">
+    <div class="stat-number">+٢٠</div>
+    <div class="stat-label">مشروع منجز</div>
+  </div>
+  <div class="stat">
+    <div class="stat-number">+٣</div>
+    <div class="stat-label">أسواق عربية</div>
+  </div>
+  <div class="stat">
+    <div class="stat-number">٪٩٥</div>
+    <div class="stat-label">رضا العملاء</div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-header reveal">
+    <div class="section-tag">الخدمات</div>
+    <h2 class="section-title">حلول متكاملة لتصدّر البحث</h2>
+    <p class="section-subtitle">من التحليل الفني المتعمق إلى المحتوى المُحسّن للذكاء الاصطناعي</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card reveal">
+      <div class="service-icon">🔍</div>
+      <h3>تحسين محركات البحث SEO</h3>
+      <p>تحليل فني شامل، بناء الروابط، تحسين المحتوى والبنية التقنية لتحقيق ترتيب متقدم في Google</p>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon">🤖</div>
+      <h3>تحسين محركات الذكاء الاصطناعي GEO</h3>
+      <p>استراتيجيات متقدمة للظهور في إجابات ChatGPT و Perplexity و Google AI Overviews</p>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon">📊</div>
+      <h3>تدقيق المواقع التقني</h3>
+      <p>فحص شامل للأداء، سرعة التحميل، الأرشفة، Schema Markup، وحل مشاكل WooCommerce و WordPress</p>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon">✍️</div>
+      <h3>استراتيجية المحتوى</h3>
+      <p>إنتاج محتوى عربي مُحسّن لمحركات البحث والذكاء الاصطناعي مع Schema و FAQ Markup</p>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon">🏷️</div>
+      <h3>بناء الهوية الرقمية</h3>
+      <p>تطوير استراتيجية العلامة التجارية الرقمية والتواجد المتكامل عبر محركات البحث</p>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon">📈</div>
+      <h3>تحليل المنافسين</h3>
+      <p>دراسة معمقة للمنافسين واكتشاف فرص النمو والكلمات المفتاحية غير المستغلة</p>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-header reveal">
+    <div class="section-tag">المشاريع</div>
+    <h2 class="section-title">أعمال مختارة</h2>
+    <p class="section-subtitle">مشاريع حقيقية حققت نتائج ملموسة لعملاء في قطاعات متنوعة</p>
+  </div>
+  <div class="projects-grid">
+
+    <div class="project-card reveal">
+      <span class="project-num">٠١</span>
+      <div class="project-info">
+        <h3>متجر مستحضرات التجميل الكورية واليابانية</h3>
+        <div class="project-type">E-Commerce — SEO & GEO</div>
+        <p>تدقيق شامل وإصلاح أزمة أرشفة حرجة ناتجة عن تلوث المعاملات في WooCommerce، مع بناء استراتيجية محتوى متكاملة وتطوير هوية العلامة التجارية</p>
+        <div class="project-tags">
+          <span class="project-tag">Technical SEO</span>
+          <span class="project-tag">WooCommerce</span>
+          <span class="project-tag">Brand Strategy</span>
+          <span class="project-tag">GEO</span>
+        </div>
+      </div>
+      <div class="project-metric">
+        <div class="metric-value">+٣٠٠٪</div>
+        <div class="metric-label">تحسن الأرشفة</div>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <span class="project-num">٠٢</span>
+      <div class="project-info">
+        <h3>شركة سياحة نيلية</h3>
+        <div class="project-type">Tourism — SEO & GEO & Content</div>
+        <p>تدقيق SEO/GEO كامل، تحليل فجوات العلامة التجارية، إنتاج محتوى مدونة مُحسّن مع Schema Markup، وبناء صفحات قانونية بتصميم مخصص</p>
+        <div class="project-tags">
+          <span class="project-tag">SEO Audit</span>
+          <span class="project-tag">Blog Content</span>
+          <span class="project-tag">Schema Markup</span>
+          <span class="project-tag">Brand Analysis</span>
+        </div>
+      </div>
+      <div class="project-metric">
+        <div class="metric-value">+٢٠</div>
+        <div class="metric-label">مقال مُحسّن</div>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <span class="project-num">٠٣</span>
+      <div class="project-info">
+        <h3>عيادة صحية متعددة التخصصات</h3>
+        <div class="project-type">Healthcare — SEO/GEO & UI/UX</div>
+        <p>حزمة محتوى متكاملة من ٢٠ مستند SEO/GEO مع إعادة تصميم واجهة المستخدم بأسلوب داكن فاخر متوافق مع Elementor</p>
+        <div class="project-tags">
+          <span class="project-tag">Content Package</span>
+          <span class="project-tag">UI/UX Design</span>
+          <span class="project-tag">Elementor</span>
+          <span class="project-tag">Dark Theme</span>
+        </div>
+      </div>
+      <div class="project-metric">
+        <div class="metric-value">٢٠</div>
+        <div class="metric-label">مستند محتوى</div>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <span class="project-num">٠٤</span>
+      <div class="project-info">
+        <h3>متجر مكملات غذائية</h3>
+        <div class="project-type">E-Commerce — AI Visibility Analysis</div>
+        <p>تحليل ظهور الموقع في محركات البحث الذكية مع تقرير توصيات شامل يركز على المحتوى التعريفي و FAQ Schema</p>
+        <div class="project-tags">
+          <span class="project-tag">AI Visibility</span>
+          <span class="project-tag">FAQ Schema</span>
+          <span class="project-tag">Content Strategy</span>
+        </div>
+      </div>
+      <div class="project-metric">
+        <div class="metric-value">📊</div>
+        <div class="metric-label">تقرير تحليلي</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process">
+  <div class="section-header reveal">
+    <div class="section-tag">طريقة العمل</div>
+    <h2 class="section-title">كيف نحقق النتائج</h2>
+    <p class="section-subtitle">منهجية واضحة من التحليل إلى التنفيذ والمتابعة</p>
+  </div>
+  <div class="process-timeline">
+    <div class="process-step reveal">
+      <div class="step-marker">١</div>
+      <div class="step-content">
+        <h3>التدقيق والتحليل</h3>
+        <p>فحص فني شامل للموقع، تحليل المنافسين، دراسة الكلمات المفتاحية، ومراجعة الظهور في محركات الذكاء الاصطناعي</p>
+      </div>
+    </div>
+    <div class="process-step reveal">
+      <div class="step-marker">٢</div>
+      <div class="step-content">
+        <h3>بناء الاستراتيجية</h3>
+        <p>وضع خطة عمل مفصلة تشمل SEO التقني، المحتوى، بناء الروابط، واستراتيجية GEO مخصصة للسوق المستهدف</p>
+      </div>
+    </div>
+    <div class="process-step reveal">
+      <div class="step-marker">٣</div>
+      <div class="step-content">
+        <h3>التنفيذ والإنتاج</h3>
+        <p>تطبيق الإصلاحات التقنية، إنتاج المحتوى المُحسّن، تركيب Schema Markup، وتحسين البنية الداخلية</p>
+      </div>
+    </div>
+    <div class="process-step reveal">
+      <div class="step-marker">٤</div>
+      <div class="step-content">
+        <h3>المتابعة والتحسين</h3>
+        <p>رصد الأداء، تقارير دورية، تعديلات مستمرة بناءً على البيانات، وتحسين الظهور في نتائج AI</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="contact">
+  <h2 class="reveal">جاهز تتصدّر نتائج البحث؟</h2>
+  <p class="reveal">خلينا نبدأ نشتغل على مشروعك ونحقق نتائج حقيقية</p>
+  <a href="https://wa.me/201061303818" target="_blank" class="cta-btn reveal">
+    تواصل عبر واتساب
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  </a>
+  <p style="margin-top:1.2rem;font-size:0.95rem;color:var(--text-muted);position:relative;">أو اتصل مباشرة: <span style="color:var(--gold);direction:ltr;unicode-bidi:embed;">01061303818</span></p>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© ٢٠٢٦ <span>أحمد سعد زيدان</span> — جميع الحقوق محفوظة</p>
+</footer>
+
+<script>
+// Scroll reveal animation
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// Nav background on scroll
+const nav = document.querySelector('nav');
+window.addEventListener('scroll', () => {
+  if (window.scrollY > 50) {
+    nav.style.borderBottomColor = 'rgba(212, 168, 83, 0.2)';
+    nav.style.background = 'rgba(10, 10, 15, 0.95)';
+  } else {
+    nav.style.borderBottomColor = 'rgba(212, 168, 83, 0.12)';
+    nav.style.background = 'rgba(10, 10, 15, 0.85)';
+  }
+});
+
+// Smooth scroll for nav links
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+  anchor.addEventListener('click', function(e) {
+    e.preventDefault();
+    const target = document.querySelector(this.getAttribute('href'));
+    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+});
+
+// Counter animation for stats
+function animateCounters() {
+  document.querySelectorAll('.stat-number').forEach(counter => {
+    const text = counter.textContent;
+    const match = text.match(/[٠-٩]+/);
+    if (!match) return;
+    
+    const arabicToEnglish = s => s.replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d));
+    const englishToArabic = n => String(n).replace(/[0-9]/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
+    
+    const target = parseInt(arabicToEnglish(match[0]));
+    const prefix = text.slice(0, text.indexOf(match[0]));
+    const suffix = text.slice(text.indexOf(match[0]) + match[0].length);
+    
+    let current = 0;
+    const step = Math.ceil(target / 40);
+    const interval = setInterval(() => {
+      current += step;
+      if (current >= target) {
+        current = target;
+        clearInterval(interval);
+      }
+      counter.textContent = prefix + englishToArabic(current) + suffix;
+    }, 30);
+  });
+}
+
+const statsObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      animateCounters();
+      statsObserver.disconnect();
+    }
+  });
+}, { threshold: 0.5 });
+
+statsObserver.observe(document.querySelector('.stats-bar'));
+</script>
+
+</body>
+</html>
